@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Dinero</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#06232b">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dinero"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Sora;src:url(sora.woff2) format('woff2');font-weight:100 800;font-display:swap}
+:root{--bg:#06232b;--pan:#0c323c;--line:#1f4d58;--ink:#eaf6f4;--mut:#a3c4c6;--fix:#7fd1e8;--all:#ff8266;--tank:#f2cd8c;--kör:#f3a3c4;--ein:#c3b4ff;--puf:#dbe9e6;--gut:#74e6b6;--ice:#d8f0eb;--deep:#06232b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 Sora,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,4.6vw,48px);line-height:1.08;margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 8px}p{margin:0;max-width:68ch}.mut{color:var(--mut)}small,.sm{font-size:14px}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:transparent;border-radius:10px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:currentColor}button.go{background:var(--gut);color:var(--deep);border-color:var(--gut);font-weight:600}
+input,select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px}
+label{display:grid;gap:4px;font-size:14px}:focus-visible{outline:3px solid var(--gut);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+@media(max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(88px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+.leer #lage2,.leer #kpi,.leer .buehne,.leer .tag,.leer #tagtext,.leer main,.leer #plus{display:none!important}
+#plus{position:fixed;z-index:8;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));min-height:56px;padding:0 22px;border-radius:28px;font-size:17px;box-shadow:0 4px 18px #0008}
+</style>
+</head>
+<body>
+
+<style>
+#top{padding-bottom:20px}#msg{margin:0 0 14px;color:var(--tank)}#msg:empty{display:none}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:22px 0 10px}
+.kpi div{border-top:2px solid var(--line);padding-top:8px}.kpi b{display:block;font-size:clamp(22px,3vw,34px);line-height:1.15;font-weight:600}
+@media(max-width:600px){.kpi{grid-template-columns:1fr 1fr;gap:12px}}
+.buehne{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:center;margin-top:26px}
+#flow{display:block;width:100%}#flow text{font:400 14px Sora,sans-serif;fill:var(--mut)}#flow .n{font-weight:600;font-size:15px;fill:var(--ink)}
+.puls{stroke-dasharray:4 56;stroke-linecap:round;animation:z 2s linear infinite}@keyframes z{to{stroke-dashoffset:-60}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal>span{font-size:13px;color:var(--mut);text-align:center}
+.cal button{min-height:58px;padding:5px 4px;border:0;border-radius:8px;background:var(--pan);font-size:13px;line-height:1.35;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.cal b{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}.cal i{font-style:normal;font-size:13px}
+.cal .offen{background:color-mix(in srgb,var(--c) 26%,var(--bg))}.cal .weg{background:var(--c);color:var(--deep)}.cal .weg b{color:var(--deep)}
+.cal .spaet{outline:2px dashed var(--tank);outline-offset:-2px}.cal [aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.tag{display:grid;grid-template-columns:auto 44px minmax(0,1fr) 44px auto;gap:10px;align-items:center;margin-top:20px}
+.tag button{padding:0}.tag #heute,.tag #play{padding:0 14px}.tag #play{min-width:112px}input[type=range]{accent-color:var(--gut);padding:0;border:0;background:none}
+#tagtext{margin-top:10px;min-height:3em}#tagtext b{font-weight:600}
+@media(max-width:860px){.buehne{display:contents}#flow{margin-top:18px}#top .in{display:flex;flex-direction:column}#kal{order:3;margin-top:20px}.tag{order:1}#tagtext{order:2;min-height:4.5em}}
+@media(max-width:600px){.tag{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px}.tag input{grid-column:1/-1;grid-row:1}.tag #tz{order:1}.tag #play{order:2;min-width:0}.tag #heute{order:3}.tag #tv{order:4}}
+</style>
+<header class="band" id="top"><div class="in">
+<p id="msg" role="status">Deine Daten werden geladen …</p>
+<h1 id="lage">Dinero Cockpit</h1>
+<p class="mut" id="lage2" style="margin-top:10px"></p>
+<div id="start" hidden>
+<p id="inst" style="margin:18px 0;padding:14px 16px;background:var(--pan);border-radius:12px" hidden>Leg die App zuerst auf den Homescreen: Teilen, dann „Zum Home-Bildschirm“. Öffne sie danach über das Symbol und lade erst dort deine Daten. Safari und die App haben getrennte Speicher.</p>
+<div class="row" style="margin-top:18px"><button class="go" id="s1">Daten-Datei laden</button><button id="s2">Leer starten</button></div></div>
+<div class="kpi" id="kpi"></div>
+<div class="buehne"><svg id="flow" height="360" role="img" aria-label="Geldströme vom Giro in die einzelnen Bereiche, gefüllt bis zum gewählten Tag"></svg><div class="cal" id="kal" role="group" aria-label="Kalender der Abbuchungen"></div></div>
+<div class="tag"><button id="play">Abspielen</button><button id="tz" aria-label="Einen Tag zurück">‹</button><input type="range" id="tagr" min="0" max="30" value="0" aria-label="Tag im Monat"><button id="tv" aria-label="Einen Tag vor">›</button><button id="heute">Heute</button></div>
+<p id="tagtext" aria-live="polite"></p>
+</div></header>
+
+<style>
+#haupt{background:var(--pan)}#haupt input,#haupt select{background:var(--bg)}
+.bill{display:grid;grid-template-columns:44px minmax(0,1fr) auto 44px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.bill .ck{width:32px;height:32px;min-height:0;border-radius:50%;border:2px solid var(--mut);padding:0;font-weight:700;color:transparent}
+.bill .ck[aria-pressed=true]{background:var(--gut);border-color:var(--gut);color:var(--deep)}
+.bill .w{display:grid;place-items:center;height:44px}.bill s{color:var(--mut)}.bill .ed{border:0;padding:0;color:var(--mut)}
+.late{color:var(--tank)}.bill .back{min-height:34px;padding:2px 10px;font-size:14px;margin-top:4px}
+.bar{height:22px;border-radius:11px;background:var(--bg);position:relative;overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:var(--all);border-radius:11px}
+.bar u{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.big{font-size:clamp(44px,7vw,72px);line-height:1;font-weight:700;letter-spacing:-.03em}
+.wk{display:grid;gap:8px;margin:18px 0}.wk div{display:grid;grid-template-columns:104px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}.wk .bar{height:12px;margin:0}.wk span:last-child{text-align:right}
+.log{list-style:none;margin:10px 0 0;padding:0}.log li{display:grid;grid-template-columns:62px minmax(0,1fr) auto 44px;gap:8px;align-items:center;border-bottom:1px solid var(--line);font-size:15px}.log button{border:0;color:var(--mut);padding:0}
+.chips button{min-width:56px}
+</style>
+<main>
+<section class="band" id="haupt"><div class="in g2">
+<div id="abbuchungen">
+<h2>Abbuchungen</h2><p class="mut" id="bsum"></p>
+<div class="row" style="margin:14px 0 6px"><button id="alle">Alle bis heute abhaken</button><button id="neu">Hinzufügen</button></div>
+<div id="bills"></div>
+</div>
+<div id="woche">
+<h2 id="wt">Diese Woche</h2>
+<div class="big" id="wr">–</div><p class="mut" id="wi"></p>
+<div class="bar" id="wb"></div><p id="wv"></p>
+<form id="lf" style="margin-top:18px" novalidate>
+<div class="f"><label>Betrag in Euro<input id="lb" inputmode="decimal" placeholder="4,50" autocomplete="off"></label>
+<label>Wofür<select id="lk"><optgroup label="Wochenbudget"><option value="raus">Rausgehen, Essen</option><option value="einkauf">Supermarkt, Drogerie</option><option value="kantine">Kantine</option><option value="scooter">Scooter, Uber</option><option value="freunde">Anteil an Freunde</option></optgroup><optgroup label="Eigenes Budget"><option value="tanken">Tanken</option><option value="friseur">Friseur</option><option value="vape">Vape</option></optgroup><optgroup label="Sonstiges"><option value="sonst">Aus dem Puffer</option><option value="ein">Geld bekommen</option></optgroup></select></label>
+<label>Notiz<input id="ln" placeholder="REWE" autocomplete="off"></label><label>Datum<input id="ld" type="date"></label></div>
+<div class="row chips" style="margin-top:12px"><button class="go">Eintragen</button><button type="button" data-c="2">2 €</button><button type="button" data-c="5">5 €</button><button type="button" data-c="10">10 €</button><button type="button" data-c="20">20 €</button></div>
+</form>
+<div class="wk" id="wk"></div>
+<h3>Eigene Budgets</h3><div class="wk" id="fx" style="margin-top:0"></div>
+<h3>Letzte Einträge</h3><ul class="log" id="log"></ul>
+</div>
+</div></section>
+
+<style>
+#sonder{background:var(--ice);color:var(--deep);color-scheme:light;--line:#8db9b5;--mut:#2f5a60;--bg:#fff}
+#sonder .go{background:var(--deep);color:#fff;border-color:var(--deep)}
+#urteil{display:grid;gap:14px;align-content:start}#urteil .big{font-size:clamp(38px,5.4vw,64px)}
+.l3{color:#056b45}.l2{color:#7a4a00}.l1{color:#a82410}
+#gr{list-style:none;margin:0;padding:0}#gr li{display:grid;grid-template-columns:28px minmax(0,1fr);padding:9px 0;border-top:1px solid var(--line)}#gr li b{font-size:18px;line-height:1.3}
+.echt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.echt b{display:block;font-size:22px}
+#wl:empty{display:none}
+</style>
+<section class="band" id="sonder"><div class="in">
+<h2>Soll ich mir das leisten?</h2><p class="mut" id="topf"></p>
+<div class="g2" style="margin-top:22px">
+<form id="sf" class="f" style="align-content:start" novalidate>
+<label style="grid-column:1/-1">Was möchtest du kaufen?<input id="sw" placeholder="Winterjacke" autocomplete="off"></label>
+<label>Preis in Euro<input id="sp" inputmode="decimal" placeholder="90" autocomplete="off"></label>
+<label>Art<select id="sa"><option value="kleidung">Kleidung, Schuhe</option><option value="erlebnis">Tickets, Reise, Feier</option><option value="technik">Technik</option><option value="auto">Auto, Gesundheit, Uni</option><option value="geschenk">Geschenk</option><option value="anderes">Anderes</option></select></label>
+<label>Wie wichtig?<select id="sn"><option value="will">Will ich einfach</option><option value="sinn">Ist sinnvoll</option><option value="muss">Muss sein</option></select></label>
+<label>Kann es warten?<select id="sz"><option value="ja">Ja</option><option value="nein">Nein, nur jetzt möglich</option></select></label>
+<label>Hast du etwas Ähnliches?<select id="se"><option value="nein">Nein</option><option value="ja">Ja, funktioniert noch</option></select></label>
+<label>Wie oft nutzt du es?<input id="su" inputmode="numeric" placeholder="im ersten Jahr, z. B. 40" autocomplete="off"></label>
+<label style="grid-column:1/-1">Womit zahlst du?<select id="sq"><option value="klarna">Klarna, in 30 Tagen</option><option value="giro">Sofort vom Giro</option><option value="tagesgeld">Vom Tagesgeld</option></select></label>
+</form>
+<div id="urteil" aria-live="polite">
+<div><div class="big" id="uh">Gib einen Preis ein.</div><p id="ut" style="margin-top:10px">Dann vergleiche ich ihn mit deinem Topf, deinem Puffer und deinem freien Ersparten.</p></div>
+<div class="echt" id="uz"></div><ul id="gr"></ul>
+<div class="row" id="ub" hidden><button class="go" id="kauf">Gekauft, eintragen</button><button id="merk">48 Stunden merken</button></div>
+</div></div>
+<div id="wl" style="margin-top:28px"></div>
+</div></section>
+
+<style>
+#spar svg{display:block;width:100%}#spar text{font:500 13px Sora,sans-serif;fill:var(--ink)}
+.topf{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:16px 0 8px}.topf i{display:block}
+.pots{display:grid;gap:4px;font-size:15px}.pots div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}.pots span:first-child::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:9px}
+</style>
+<section class="band" id="spar"><div class="in g2">
+<div><h2 id="sh">Tagesgeld</h2><p class="mut" id="si"></p><svg id="sc" height="250" role="img" aria-label="Verlauf und Ausblick des Tagesgelds"></svg><div class="topf" id="tb"></div><div class="pots" id="tl"></div></div>
+<div><h2>Gehaltstag</h2><p class="mut">Gib den Kontostand mit Gehalt ein. Du siehst sofort, wie viel aufs Tagesgeld geht.</p>
+<form id="gf" class="f" style="margin-top:16px" novalidate><label>Kontostand mit Gehalt<input id="gb" inputmode="decimal" placeholder="1.640,00" autocomplete="off"></label><button class="go" id="gg">Neuen Monat starten</button></form>
+<p id="gt" style="margin-top:14px;font-size:18px"></p>
+<h3 style="margin-top:34px">Kontostand abgleichen</h3><p class="mut sm">Weicht dein echter Stand vom Cockpit ab, trag ihn hier ein. Alles rechnet dann ab diesem Wert weiter.</p>
+<form id="af" class="f" style="margin-top:10px" novalidate><label>Echter Kontostand jetzt<input id="ab" inputmode="decimal" autocomplete="off"></label><button>Übernehmen</button></form>
+<h3 style="margin-top:34px">Backup</h3><p class="mut sm" id="bi"></p><div class="row" style="margin-top:10px"><button id="bs">Backup sichern</button><button id="bl">Backup laden</button></div><input type="file" id="bf" accept=".json,application/json" hidden aria-label="Backup-Datei">
+<details style="margin-top:34px"><summary style="cursor:pointer;padding:10px 0;font-weight:600">Einstellungen</summary><form id="ef" class="f" novalidate></form></details>
+</div></div></section>
+</main>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--pan);color:var(--ink);padding:22px;width:min(440px,calc(100vw - 32px))}dialog::backdrop{background:#000a}
+#qk button[aria-pressed=true]{background:var(--all);border-color:var(--all);color:var(--deep);font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--deep);border-radius:12px;padding:8px 10px 8px 16px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);z-index:9}#toast[hidden]{display:none}#toast button{border-color:var(--deep);min-height:40px}
+</style>
+<dialog id="dlg"><form id="df" style="display:grid;gap:12px" novalidate><h3 id="dh"></h3>
+<label>Name<input id="dn" autocomplete="off"></label><div class="f"><label>Betrag<input id="db" inputmode="decimal" autocomplete="off"></label><label id="dtl">Tag im Monat<input id="dt" inputmode="numeric" autocomplete="off"></label><label id="dol">Nur einmal am<input id="do" type="date"></label></div>
+<label id="dml">Betrag gilt<select id="dm"><option value="immer">ab jetzt immer</option><option value="nur">nur diesen Monat</option></select></label>
+<div class="row"><button class="go">Speichern</button><button type="button" id="dx">Abbrechen</button><button type="button" id="dd">Löschen</button></div></form></dialog>
+<button class="go" id="plus">+ Ausgabe</button>
+<dialog id="qd" style="margin-top:max(24px,calc(env(safe-area-inset-top) + 12px))"><form id="qf" style="display:grid;gap:14px" novalidate><h3 style="margin:0">Neue Ausgabe</h3>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end"><label>Betrag in Euro<input id="qb" inputmode="decimal" placeholder="0,00" autocomplete="off" style="font-size:32px;font-weight:600;min-height:64px"></label><button class="go" style="min-height:64px">Eintragen</button></div>
+<div class="row" id="qk" role="group" aria-label="Wofür"></div>
+<label>Notiz<input id="qn" placeholder="wenn du magst" autocomplete="off"></label><p class="sm mut" id="qi"></p>
+<div class="row"><button type="button" id="qx">Abbrechen</button></div></form></dialog>
+<dialog id="fd"><div style="display:grid;gap:14px"><h3 style="margin:0">Backup laden?</h3><p id="ft"></p><div class="row"><button class="go" id="fj">Ersetzen</button><button id="fn">Abbrechen</button></div></div></dialog>
+<div id="toast" role="status" hidden><span></span><button>Rückgängig</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const eur=(n,d=2)=>Number(n||0).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})+' €',e0=n=>eur(Math.round(n),0);
+const num=s=>{s=String(s).replace(/[^\d,.-]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s===''?NaN:+s};
+// ---- Datum
+const D=(y,m,d)=>new Date(y,m,d,12),pd=s=>{const[a,b,c]=s.split('-');return D(+a,b-1,+c)},iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,n)=>D(d.getFullYear(),d.getMonth(),d.getDate()+n),diff=(a,b)=>Math.round((b-a)/864e5),now=()=>{const d=new Date();return D(d.getFullYear(),d.getMonth(),d.getDate())};
+const kurz=d=>d.toLocaleDateString('de-DE',{day:'numeric',month:'short'}),lang=d=>d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'}),monat=d=>d.toLocaleDateString('de-DE',{month:'long'});
+const mon=d=>add(d,-((d.getDay()+6)%7)),last=(y,m)=>new Date(y,m+1,0).getDate(),clampDay=(y,m,d)=>D(y,m,Math.min(d,last(y,m)));
+const ostern=y=>{const a=y%19,b=y/100|0,c=y%100,d=b>>2,e=b%4,g=(8*b+13)/25|0,h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114;return D(y,(n/31|0)-1,n%31+1)};
+const frei=d=>{const w=d.getDay(),k=d.getMonth()*100+d.getDate(),o=diff(ostern(d.getFullYear()),d);return w===0||w===6||[1,401,1125,1126].includes(k)||o===-2||o===1};
+const bank=d=>{while(frei(d))d=add(d,1);return d};
+// ---- Zustand
+let S={meta:null,bills:{},ticks:{},log:{},wishes:{}},db=null,V=null,off=0;
+const M=()=>S.meta||{payday:29,weekly:50,weekStart:iso(mon(now())),keep:0,salary:0,anchor:{bal:0,ts:0},flex:{},savings:0,reserve:0,plans:[],hist:[],potRate:100,potStart:'',saveRate:0,hours:20};
+const start=(y,m)=>clampDay(y,m,M().payday),zyk=d=>{let y=d.getFullYear(),m=d.getMonth();if(d<start(y,m))m--;const a=start(y,m),n=D(y,m+1,1),z=add(start(n.getFullYear(),n.getMonth()),-1);return{a,z,k:iso(a),n:diff(a,z)+1,name:monat(z)}};
+const zoff=o=>{let c=zyk(now());for(;o>0;o--)c=zyk(add(c.z,1));for(;o<0;o++)c=zyk(add(c.a,-1));return c};
+const ALL=['raus','einkauf','kantine','scooter','freunde'],FL={tanken:'Tanken',friseur:'Friseur',vape:'Vape'},NAME={raus:'Rausgehen',einkauf:'Einkauf',kantine:'Kantine',scooter:'Scooter',freunde:'Freunde',...FL,sonst:'Aus dem Puffer',ein:'Geld bekommen',sonder:'Sonderausgabe'};
+const vals=o=>Object.entries(o).map(([id,v])=>({id,...v})),inn=(s,a,z)=>s>=iso(a)&&s<=iso(z);
+const sum=(l,f=x=>x.amt)=>l.reduce((s,x)=>s+(+f(x)||0),0);
+function rechnungen(c){const r=[];for(const b of vals(S.bills)){const ds=[];
+ if(b.once)ds.push(pd(b.once));else for(const t of[c.a,c.z]){const m=t.getMonth();if(b.months&&!b.months.includes(m+1))continue;const d=clampDay(t.getFullYear(),m,b.day);if(!ds.some(x=>+x===+d))ds.push(d)}
+ for(const d of ds)if(d>=c.a&&d<=c.z){const k=c.k+'_'+b.id,t=S.ticks[k]||{};r.push({...b,k,d:bank(d),amt:t.amt??b.amt,paid:!!t.paid,ts:t.ts||0,back:!!t.back,bts:t.bts||0})}}
+ return r.sort((x,y)=>x.d-y.d||y.amt-x.amt)}
+function wochen(c){const m=M(),r=[];let car=0;for(let d=mon(c.a);d<=c.z;d=add(d,7)){if(d<c.a)continue;if(iso(d)<m.weekStart)continue;const l=vals(S.log).filter(x=>ALL.includes(x.cat)&&inn(x.date,d,add(d,6))),sp=sum(l),lim=m.weekly+car;r.push({d,sp,lim,car,rest:lim-sp,n:l.length});car=l.length?Math.max(-m.weekly,Math.min(m.weekly,lim-sp)):0}return r}
+function jetztWoche(c){const t=mon(now()),w=wochen(c).find(x=>+x.d===+t);if(w)return w;const l=vals(S.log).filter(x=>ALL.includes(x.cat)&&inn(x.date,t,add(t,6))),sp=sum(l);return{d:t,sp,lim:M().weekly,car:0,rest:M().weekly-sp,n:l.length,ueb:iso(t)<M().weekStart,alt:true}}
+function konto(){const a=M().anchor;let b=a.bal;for(const t of Object.values(S.ticks)){if(t.paid&&t.ts>a.ts)b-=t.amt;if(t.back&&t.bts>a.ts)b+=t.amt}for(const l of Object.values(S.log))if(l.ts>a.ts&&l.pay==='giro'&&l.cat!=='kantine')b+=l.cat==='ein'?l.amt:-l.amt;return b}
+function lage(){const m=M(),c=zoff(0),T=now(),B=konto(),R=rechnungen(c),W=wochen(c),mo=mon(T);
+ const off=R.filter(r=>!r.paid&&!r.through),tr=sum(R.filter(r=>r.through&&r.paid&&!r.back));
+ let wk=0;for(const w of W){if(w.d<mo)continue;wk+=+w.d===+mo?w.rest:m.weekly}wk=Math.max(0,wk);
+ const flex=Object.keys(FL).map(k=>{const sp=sum(vals(S.log).filter(l=>l.cat===k&&inn(l.date,c.a,c.z))),lim=m.flex[k]||0;return{k,sp,lim,rest:Math.max(0,lim-sp)}});
+ const kan=sum(vals(S.log).filter(l=>l.cat==='kantine'&&inn(l.date,c.a,c.z)));
+ return{m,c,T,B,R,W,offen:sum(off),wk,flex,kan,tr,puffer:B+tr-sum(off)-wk-sum(flex,f=>f.rest)-kan,left:diff(T,c.z)+1}}
+const topf=()=>{const m=M();if(!m.potStart)return 0;const c=zoff(0);let n=1,x=zyk(pd(m.potStart));while(x.a<c.a&&n<200){n++;x=zyk(add(x.z,1))}return m.potRate*n-sum(vals(S.log).filter(l=>l.cat==='sonder'&&l.date>=m.potStart))};
+const freiSpar=()=>M().savings-M().reserve-sum(M().plans.filter(p=>!p.date||p.date>=iso(now())));
+// ---- Urteil: reine Funktion
+function urteil(q,x){const g=[],r=(s,t)=>g.push([s,t]);let L=3,m=0,wann=x.pay;const min=Math.max(20,75*x.left/x.len);
+ if(q.need==='muss'){
+  const giro=x.puffer-q.price>=min;
+  if(q.price<=x.free||giro){r(1,giro?`Dein Puffer reicht: Danach bleiben ${e0(x.puffer-q.price)}.`:`Dein freies Erspartes reicht: Danach bleiben ${e0(x.free-q.price)}.`);r(0,giro?'Zahl es vom Giro.':'Zahl es vom Tagesgeld, nicht vom Puffer.');return{L:3,h:'Ja, mach das.',t:'Es muss sein und du kannst es bezahlen. Vergleich trotzdem kurz zwei Preise.',g,max:Math.max(x.free,0)}}
+  if(q.price<=x.sav){r(-1,`Es geht an deinen Notgroschen: ${e0(q.price-Math.max(0,x.free))} davon wären weg.`);r(0,'Dafür ist er da, aber füll ihn danach zuerst wieder auf.');return{L:2,h:'Erst vergleichen.',t:'Wenn es wirklich nötig ist, zahl es vom Notgroschen. Hol vorher ein zweites Angebot ein.',g,max:Math.max(x.free,0)}}
+  r(-1,`Dein ganzes Erspartes sind ${e0(x.sav)}. Das reicht nicht.`);return{L:1,h:'So geht es nicht.',t:'Such eine günstigere Lösung oder teil es auf, ohne Kredit mit Zinsen.',g,max:x.sav}}
+ const fehlt=q.price-x.pot;
+ if(fehlt<=0)r(1,`Passt in deinen Sondertopf. Danach sind noch ${e0(x.pot-q.price)} drin.`);
+ else{m=Math.ceil(fehlt/x.rate);const nur=q.wait==='nein',erl=q.need==='sinn'?2:nur?1:0;
+  r(-1,`Im Sondertopf sind ${e0(x.pot)}, es fehlen ${e0(fehlt)}. Das dauert ${m} ${m===1?'Monat':'Monate'}.`);
+  if(m<=erl&&q.price<=x.free*.25&&nur){L=q.need==='sinn'?3:2;r(0,'Du kannst vorgreifen, dann ist der Topf aber bis dahin leer.')}
+  else L=m>(q.need==='sinn'?5:3)||nur?1:2}
+ if(q.price>x.free&&q.pay==='tagesgeld'){L=1;r(-1,`Frei sind auf dem Tagesgeld nur ${e0(Math.max(0,x.free))}. Der Rest ist Notgroschen oder verplant.`)}
+ if(q.pay==='giro'){if(x.puffer-q.price<min){L=Math.min(L,2);m=Math.max(m,1);r(-1,`Dein Puffer fiele auf ${e0(x.puffer-q.price)}. Bis zum Gehalt solltest du mindestens ${e0(min)} behalten.`)}else r(1,`Dein Puffer hält das aus: ${e0(x.puffer-q.price)} bleiben.`)}
+ if(q.pay==='klarna')r(0,'Klarna bucht erst im nächsten Monat ab. Der Betrag kommt dann zu deinen 30-Tage-Abbuchungen dazu.');
+ if(q.same==='ja'){L--;r(-1,'Du hast schon etwas, das funktioniert.')}
+ if(q.uses>0&&q.kind!=='erlebnis'){const p=q.price/q.uses;if(p>10){L--;r(-1,`Jede Nutzung kostet dich ${eur(p)}. Das ist viel.`)}else r(p<=3?1:0,`Jede Nutzung kostet dich ${eur(p)}.`)}
+ if(x.job!=null&&x.job<=100&&q.price>150){L=Math.min(L,2);r(-1,`Dein Vertrag läuft in ${x.job} Tagen aus. Größere Käufe besser erst, wenn es sicher weitergeht.`)}
+ L=Math.max(1,L);
+ const max=Math.max(0,q.pay==='giro'?Math.min(x.pot,x.puffer-min):x.pot);
+ return{L,m,h:['','Lass es.','Warte noch.','Ja, mach das.'][L],t:L===3?'Der Kauf bringt deinen Plan nicht durcheinander.':L===2?(m?'':'Schlaf 48 Stunden drüber. Willst du es dann immer noch, prüf es neu.'):'Der Preis passt gerade nicht zu dem, was du sparen willst.',g,max}}
+// ---- Speichern
+const wr=async(p,v)=>{const[c,i]=p.split('/');if(c==='meta')S.meta=v;else if(v===null)delete S[c][i];else S[c][i]=v;render();if(!db){sichern();return}
+ try{await(v===null?db.doc(p).delete():db.doc(p).set(v))}catch(e){$('msg').textContent='Das Speichern hat nicht geklappt. Lade die Seite neu und versuch es noch einmal.'}};
+let tt;const toast=(t,u)=>{const o=$('toast');o.hidden=false;o.firstChild.textContent=t;o.lastChild.hidden=!u;o.lastChild.onclick=()=>{o.hidden=true;u&&u()};clearTimeout(tt);tt=setTimeout(()=>o.hidden=true,7000)};
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const FARB={fix:'var(--fix)',klarna:'var(--ein)',tanken:'var(--tank)',friseur:'var(--kör)',vape:'var(--kör)',all:'var(--all)',puf:'var(--gut)'};
+// ---- Fäden
+function faeden(c,X){const m=M(),r=[],cur=+c.a===+X.c.a,T=X.T,mo=mon(T);
+ for(const b of rechnungen(c))if(!b.through)r.push({d:b.d,amt:b.amt,n:b.name,f:b.once?FARB.klarna:FARB.fix,ok:b.paid,g:b.once?'kla':/friseur|vape/i.test(b.name)?'per':'fix',b:1});
+ for(const w of wochen(c))r.push({d:w.d,amt:w.d<mo?w.sp:+w.d===+mo?w.sp+Math.max(0,w.rest):m.weekly,g:'all',n:'Woche',f:FARB.all,ok:w.d<mo});
+ const vor=sum(vals(S.log).filter(l=>ALL.includes(l.cat)&&inn(l.date,c.a,c.z)&&iso(mon(pd(l.date)))<m.weekStart));if(vor)r.push({d:c.a,amt:vor,n:'Übungswoche',g:'all',f:FARB.all,ok:true});
+ const pl={tanken:[.35,.75],friseur:[.55],vape:[.2]};
+ for(const k in FL){const l=vals(S.log).filter(x=>x.cat===k&&inn(x.date,c.a,c.z));for(const x of l)r.push({d:pd(x.date),amt:x.amt,n:FL[k],g:k==='tanken'?'tank':'per',f:FARB[k],ok:true});
+  const rest=Math.max(0,(m.flex[k]||0)-sum(l));if(rest>.5)for(const p of pl[k]){let d=add(c.a,Math.round(p*(c.n-1)));if(cur&&d<=T)d=add(T,Math.max(1,Math.round((X.left-1)*p)));if(d>c.z)d=c.z;r.push({d,amt:rest/pl[k].length,n:FL[k]+' (geplant)',g:k==='tanken'?'tank':'per',f:FARB[k]})}}
+ const s=vals(S.log).filter(x=>(x.cat==='sonst'||x.cat==='sonder'&&x.pay==='giro')&&inn(x.date,c.a,c.z));for(const x of s)r.push({d:pd(x.date),amt:x.amt,n:x.note||'Aus dem Puffer',g:'ext',f:'var(--puf)',ok:true});
+ const p=cur?X.puffer:m.keep-sum(r);if(p>1)r.push({d:c.z,amt:p,n:'Puffer',g:'puf',f:FARB.puf,puf:true});
+ for(const x of r)if(x.d>c.z&&!x.puf)x.d=c.z;
+ return r.filter(x=>x.amt>0).sort((a,b)=>a.d-b.d||(a.puf?1:0)-(b.puf?1:0))}
+const GR=[['fix','Fixkosten',FARB.fix],['all','Alltag',FARB.all],['tank','Tanken',FARB.tanken],['per','Friseur und Vape',FARB.vape],['kla','Klarna',FARB.klarna],['ext','Extras','var(--puf)'],['puf','Puffer',FARB.puf]];
+const anteil=(w,v,T,c)=>{const cur=+w.d===+mon(T),a=cur?Math.max(0,w.rest):M().weekly,von=cur?add(T,1):w.d,so=add(w.d,6),e=so>c.z?c.z:so,n=Math.max(1,diff(von,e)+1);return a*Math.max(0,Math.min(n,diff(von,v)+1))/n};
+let FD=null,ti=0,raf=0,spiel=false;
+function daten(X){const c=zoff(off),F=faeden(c,X),T=X.T,W=wochen(c),lg=vals(S.log).filter(l=>ALL.includes(l.cat)&&inn(l.date,c.a,c.z));
+ const weg=(g,v)=>{if(g==='puf')return 0;if(g==='all')return sum(lg.filter(l=>l.date<=iso(v)))+(v>T?sum(W.filter(w=>w.d>=mon(T)),w=>anteil(w,v,T,c)):0);return sum(F.filter(f=>f.g===g&&(v<T?f.ok&&f.d<=v:+v===+T?f.ok:f.ok||f.d<=v)))};
+ const G=GR.map(([k,n,f])=>({k,n,f,sum:sum(F.filter(x=>x.g===k))})).filter(g=>g.sum>.5);for(const g of G)g.d=Array.from({length:c.n},(_,i)=>Math.min(g.sum,weg(g.k,add(c.a,i))));
+ const P=[...rechnungen(c).map(b=>({d:b.d,amt:b.amt,n:b.name,ok:b.paid,f:b.once?FARB.klarna:/friseur|vape/i.test(b.name)?FARB.vape:FARB.fix})),...F.filter(f=>!f.b&&f.g!=='all'&&f.g!=='puf')].sort((a,b)=>a.d-b.d||b.amt-a.amt);
+ FD={c,G,P,sum:sum(G,g=>g.sum)}}
+function flow(){const s=$('flow'),W=s.clientWidth;if(!W||!FD)return;const{G}=FD,B=Math.min(230,W*.52),pad=16,k=(G.length*30+20)/(FD.sum||1),hs=G.map(g=>Math.max(38,g.sum*k)),H=hs.reduce((a,b)=>a+b+pad,14),hoch=FD.sum*k,y0=(H-hoch)/2+10,x1=16,x2=W-B;let a=y0,b=14;
+ s.setAttribute('height',H);s.setAttribute('viewBox',`0 0 ${W} ${H}`);let h='';
+ G.forEach((g,i)=>{const w=g.sum*k,ya=a+w/2,yb=b+hs[i]/2,m=(x1+x2)/2;g.w=w;g.p=o=>`M${x1} ${ya+o}C${m} ${ya+o} ${m} ${yb+o} ${x2} ${yb+o}`;
+  h+=`<path d="${g.p(0)}" fill="none" stroke="${g.f}" stroke-width="${Math.max(1.5,w)}" opacity=".28"/><path id="v_${g.k}" fill="none" stroke="${g.f}"/><path class="puls" d="${g.p(0)}" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/><text class="n" x="${x2+12}" y="${yb-3}">${g.n}</text><text id="z_${g.k}" x="${x2+12}" y="${yb+16}"></text>`;a+=w;b+=hs[i]+pad});
+ s.innerHTML=h+`<rect x="0" y="${y0}" width="${x1}" height="${hoch}" rx="3" fill="var(--ink)"/><text class="n" x="0" y="${y0-30}">Monat</text><text x="0" y="${y0-11}">${e0(FD.sum)}</text>`;strom()}
+function strom(){if(!FD)return;const n=FD.c.n-1,a=Math.max(0,Math.min(n,Math.floor(ti))),b=Math.min(n,a+1);for(const g of FD.G){const v=$('v_'+g.k);if(!v)continue;const z=g.d[a]+(g.d[b]-g.d[a])*(ti-a),w=g.w*z/g.sum;v.setAttribute('d',g.p((w-g.w)/2));v.setAttribute('stroke-width',Math.max(0,w));$('z_'+g.k).textContent=g.k==='puf'?e0(g.sum)+' bleiben':`${e0(z)} von ${e0(g.sum)}`}}
+function kalender(){const{c,P}=FD,T=now(),tg={};for(const p of P)(tg[+p.d]??=[]).push(p);let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat((c.a.getDay()+6)%7);
+ for(let i=0;i<c.n;i++){const d=add(c.a,i),l=tg[+d],su=l?sum(l):0,ok=l&&l.every(x=>x.ok),sp=l&&!ok&&d<T;h+=`<button data-i="${i}" aria-pressed="${+d===+V}" class="${l?(ok?'weg':'offen')+(sp?' spaet':''):''}" style="--c:${l?l[0].f:'transparent'}" aria-label="${lang(d)}${l?', '+eur(su)+(ok?', abgebucht':sp?', überfällig':', offen'):''}"><span>${d.getDate()}${ok?' ✓':''}</span>${l?`<b>${e0(Math.max(1,su))}</b>`:+d===+T?'<i>heute</i>':''}</button>`}$('kal').innerHTML=h}
+// ---- Tag
+function prognose(v,X){const T=X.T;if(+v===+T)return X.B;if(v<T){let b=X.B;for(const r of X.R)if(r.paid&&r.d>v)b+=r.amt;for(const l of Object.values(S.log))if(l.pay==='giro'&&l.cat!=='kantine'&&pd(l.date)>v)b+=l.cat==='ein'?-l.amt:l.amt;return b}
+ let b=X.B;for(const r of X.R)if(!r.paid&&r.d<=v)b-=r.amt;const mo=mon(T);for(const w of X.W){if(w.d>=mo)b-=anteil(w,v,T,X.c)}
+ for(const f of faeden(X.c,X))if(!f.ok&&/geplant/.test(f.n)&&f.d<=v)b-=f.amt;return b}
+function tag(){const X=lage(),c=zoff(off),i=diff(c.a,V);$('tagr').max=c.n-1;$('tagr').value=i;const h=FD.P.filter(f=>+f.d===+V),n=FD.P.find(f=>f.d>V&&!f.ok);for(const b of $('kal').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.i===i);
+ $('tagtext').innerHTML=(off===0?`${+V===+X.T?'Heute sind':V<X.T?'Da waren':'Dann sind voraussichtlich'} <b>${eur(prognose(V,X))}</b> auf dem Giro. `:'')+(h.length?`An diesem Tag: <b>${h.map(f=>esc(f.n)+' '+eur(f.amt)).join(', ')}</b>. `:'An diesem Tag geht nichts Geplantes ab. ')+(n?`Als Nächstes: ${esc(n.n)}, ${lang(n.d)}.`:'')}
+// ---- Render
+function render(){if(!S.meta)return;const X=lage(),{m,c,T,B,R,W}=X,w=jetztWoche(c),P=X.puffer;
+ const c0=zoff(off);if(!V||V<c0.a||V>c0.z)V=off===0?T:c0.a;
+ const spaet=R.filter(r=>!r.paid&&r.d<T),st=P<0?0:P<75*X.left/c.n*.5?1:2;
+ $('lage').textContent=st===2?`Auf Kurs: ${e0(P)} Puffer bis zum Gehalt`:st===1?`Knapp: nur noch ${e0(P)} Puffer bis zum Gehalt`:`Es fehlen ${e0(-P)} bis zum Gehalt`;
+ $('lage2').textContent=(st===2?'Alles Geplante ist gedeckt.':st===1?'Alles Geplante ist gedeckt, aber Extras sind gerade nicht drin.':'Kürz zuerst beim Rausgehen und Tanken, bevor du ans Tagesgeld gehst.')+(spaet.length?` ${spaet.length} ${spaet.length===1?'Abbuchung ist':'Abbuchungen sind'} fällig und noch nicht abgehakt.`:'')+(X.tr?` ${eur(X.tr)} bekommst du noch zurück.`:'');
+ $('kpi').innerHTML=[['Auf dem Giro',eur(B)],['Noch abzubuchen',eur(X.offen)],['Rest diese Woche',eur(w.rest)],['Tage bis zum Gehalt',X.left]].map(([a,b])=>`<div><span class="mut sm">${a}</span><b>${b}</b></div>`).join('');
+ const po=R.filter(r=>r.paid).length;$('bsum').textContent=R.length?`${po} von ${R.length} erledigt, ${eur(X.offen)} stehen noch aus.`:'Noch keine Abbuchungen angelegt.';
+ $('bills').innerHTML=R.map(r=>`<div class="bill"><span class="w"><button class="ck" data-t="${esc(r.k)}" aria-pressed="${r.paid}" aria-label="${esc(r.name)} abgebucht">✓</button></span><div>${r.paid?`<s>${esc(r.name)}</s>`:esc(r.name)}<div class="sm ${!r.paid&&r.d<T?'late':'mut'}">${r.paid?'Abgebucht':r.d<T?'Sollte schon weg sein: '+kurz(r.d):+r.d===+T?'Heute':lang(r.d)}${r.note?' · '+esc(r.note):''}</div>${r.through?`<button class="back" data-r="${esc(r.k)}" aria-pressed="${r.back}">${r.back?'Geld ist zurück ✓':'Geld zurückbekommen?'}</button>`:''}</div><b>${eur(r.amt)}</b><button class="ed" data-e="${esc(r.k)}" aria-label="${esc(r.name)} bearbeiten">✎</button></div>`).join('');
+ // Woche
+ const dn=diff(w.d,T)+1,soll=w.lim*dn/7,pz=Math.max(0,Math.min(100,w.sp/Math.max(1,w.lim)*100)),tl=8-dn;
+ $('wt').textContent=w.ueb?'Übungswoche':'Diese Woche';$('wr').textContent=eur(w.rest);$('wi').textContent=`übrig von ${eur(w.lim)}, ${kurz(w.d)} bis ${kurz(add(w.d,6))}`+(w.car?` (${w.car>0?'+':'−'}${eur(Math.abs(w.car))} aus der Vorwoche)`:'')+(w.ueb?` Dein festes Wochenbudget startet am ${lang(pd(m.weekStart))}, bis dahin zahlt der Puffer.`:'');
+ $('wb').innerHTML=`<i style="width:${pz}%"></i><u style="left:calc(${dn/7*100}% - 3px)" title="So weit ist die Woche"></u>`;
+ $('wv').textContent=w.rest<0?`Du bist ${eur(-w.rest)} drüber. Das geht von der nächsten Woche ab.`:w.sp>soll*1.15?`Etwas zu schnell. Bis Sonntag sind noch ${eur(w.rest/tl)} pro Tag drin.`:`Auf Kurs. Bis Sonntag sind ${eur(w.rest/tl)} pro Tag drin.`;
+ $('wk').innerHTML=W.map(x=>`<div><span>${kurz(x.d)}</span><span class="bar"><i style="width:${Math.min(100,x.sp/Math.max(1,x.lim)*100)}%"></i></span><span>${eur(x.sp,0)} / ${eur(x.lim,0)}</span></div>`).join('');
+ $('fx').innerHTML=X.flex.filter(f=>f.lim||f.sp).map(f=>`<div><span>${FL[f.k]}</span><span class="bar"><i style="background:${FARB[f.k]};width:${Math.min(100,f.sp/Math.max(1,f.lim)*100)}%"></i></span><span>${eur(f.sp,0)} / ${eur(f.lim,0)}</span></div>`).join('');
+ const lg=vals(S.log).sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts).slice(0,12);
+ $('log').innerHTML=lg.map(l=>`<li><span class="mut">${kurz(pd(l.date))}</span><span>${esc(l.note||NAME[l.cat])}${l.note?` <span class="mut sm">${esc(NAME[l.cat]||'')}</span>`:''}</span><b>${l.cat==='ein'?'+':''}${eur(l.amt)}</b><button data-l="${esc(l.id)}" aria-label="Eintrag löschen">✕</button></li>`).join('')||'<li style="display:block;padding:10px 0">Noch nichts eingetragen.</li>';
+ $('topf').textContent=`In deinem Sondertopf sind ${eur(topf())}. Jeden Monat kommen ${eur(m.potRate,0)} dazu, was übrig bleibt, sammelt sich an.`;
+ const f=freiSpar();$('sh').textContent=`${e0(m.savings)} auf dem Tagesgeld`;$('si').textContent=m.owed?`Dazu schulden dir andere noch ${eur(m.owed,0)}. Die zählen erst, wenn sie da sind.`:'';$('si').textContent+=` Der Ausblick rechnet mit ${eur(m.saveRate,0)} pro Monat.`;
+ const pl=m.plans.filter(p=>!p.date||p.date>=iso(T)),ps=[['Notgroschen',Math.min(m.savings,m.reserve),'var(--fix)'],...pl.map((p,i)=>[p.name,p.amt,i?'var(--kör)':'var(--tank)']),['Frei',Math.max(0,f),'var(--gut)']];
+ $('tb').innerHTML=ps.map(p=>`<i style="background:${p[2]};flex:${Math.max(0,+p[1])||0}"></i>`).join('');$('tl').innerHTML=ps.map(p=>`<div style="--c:${p[2]}"><span>${esc(p[0])}</span><b>${eur(p[1],0)}</b></div>`).join('');
+ wunsch();pruef();gehalt();spar();neuMonat()}
+function neuMonat(){daten(lage());if(!spiel){cancelAnimationFrame(raf);ti=diff(FD.c.a,V)}kalender();flow();tag()}
+function spar(){const s=$('sc'),W=s.clientWidth,m=M();if(!W||!m.hist.length)return;const H=250,h=[...m.hist,{d:iso(now()),v:m.savings}].map(p=>({d:pd(p.d),v:p.v})).sort((a,b)=>a.d-b.d),z=[];let v=m.savings,d=now();z.push({d,v});for(let i=0,c=zoff(0);i<5;i++){d=add(c.z,1);v+=m.saveRate;z.push({d,v});c=zyk(d)}
+ const a=h[0].d,b=z.at(-1).d,mx=Math.max(m.reserve,...h.map(p=>p.v),...z.map(p=>p.v))*1.12,x=d=>8+(d-a)/(b-a)*(W-80),y=v=>H-30-v/mx*(H-60),pt=l=>l.map(p=>x(p.d)+','+y(p.v)).join(' '),e=z.at(-1),n=z[0];
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=`<polygon points="${x(a)},${H-30} ${pt(h)} ${x(n.d)},${H-30}" fill="var(--gut)" opacity=".16"/><line x1="8" x2="${W-8}" y1="${y(m.reserve)}" y2="${y(m.reserve)}" stroke="var(--fix)" stroke-dasharray="2 5"/><text x="8" y="${y(m.reserve)-7}">Notgroschen ${eur(m.reserve,0)}</text><polyline points="${pt(h)}" fill="none" stroke="var(--gut)" stroke-width="3.5"/><polyline points="${pt(z)}" fill="none" stroke="var(--gut)" stroke-width="2.5" stroke-dasharray="5 6"/><circle cx="${x(n.d)}" cy="${y(n.v)}" r="6" fill="var(--gut)"/><text x="${x(n.d)-10}" y="${y(n.v)-12}" text-anchor="end" style="font-weight:600">Heute</text><circle cx="${x(e.d)}" cy="${y(e.v)}" r="4" fill="var(--gut)"/><text x="${W-4}" y="${y(e.v)-12}" text-anchor="end">Plan ${e0(e.v)}</text><text x="8" y="${H-8}">${a.toLocaleDateString('de-DE',{month:'short',year:'2-digit'})}</text><text x="${x(e.d)}" y="${H-8}" text-anchor="middle">${e.d.toLocaleDateString('de-DE',{month:'short',year:'2-digit'})}</text>`}
+const frage=()=>({name:$('sw').value.trim(),price:num($('sp').value),kind:$('sa').value,need:$('sn').value,wait:$('sz').value,same:$('se').value,uses:num($('su').value)||0,pay:$('sq').value});
+const kontext=()=>{const X=lage(),m=X.m;return{puffer:X.puffer,left:X.left,len:X.c.n,pot:topf(),rate:m.potRate||1,free:freiSpar(),sav:m.savings,job:m.contractEnd&&m.contractEnd>=iso(X.T)?diff(X.T,pd(m.contractEnd)):null}};
+function pruef(){if(!S.meta)return;const q=frage(),ok=q.price>0;$('ub').hidden=!ok;if(!ok){$('uh').textContent='Gib einen Preis ein.';$('uh').className='big';$('ut').textContent='Dann vergleiche ich ihn mit deinem Topf, deinem Puffer und deinem freien Ersparten.';$('gr').innerHTML=$('uz').innerHTML='';return}
+ const m=M(),x=kontext(),u=urteil(q,x);let c=zoff(0);for(let i=0;i<(u.m||0);i++)c=zyk(add(c.z,1));
+ $('uh').textContent=u.h;$('uh').className='big l'+u.L;$('ut').textContent=(u.t||`Ab dem ${lang(c.a)} passt es in deinen Plan.`)+(u.L<3&&q.need!=='muss'?` Jetzt vertretbar wären höchstens ${e0(u.max)}.`:'')+(q.kind==='kleidung'&&u.L<3&&u.max>0?' Bei einer Bestellung mit Retoure: Behalte nur so viel.':'');
+ const std=m.salary/(m.hours*4.33);$('uz').innerHTML=[[(q.price/std).toLocaleString('de-DE',{maximumFractionDigits:1})+' h','Arbeit'],[(q.price/m.weekly).toLocaleString('de-DE',{maximumFractionDigits:1}),'Wochenbudgets'],[Math.round(q.price/(m.saveRate||1)*30)+' Tage','Sparen']].map(a=>`<div><b>${a[0]}</b><span class="sm mut">${a[1]}</span></div>`).join('');
+ $('gr').innerHTML=u.g.map(([s,t])=>`<li><b class="${s>0?'l3':s<0?'l1':''}">${s>0?'+':s<0?'−':'·'}</b><span>${esc(t)}</span></li>`).join('')}
+function wunsch(){const w=vals(S.wishes).sort((a,b)=>a.ts-b.ts);$('wl').innerHTML=w.length?'<h3>Gemerkt</h3>'+w.map(x=>{const h=Math.ceil((x.ts+1728e5-Date.now())/36e5);return`<div class="row" style="border-top:1px solid var(--line);padding:8px 0"><span style="flex:1 1 200px">${esc(x.name||'Ohne Namen')}, <b>${eur(x.price)}</b><br><span class="sm mut">${h>0?`Noch ${h} Stunden warten`:'48 Stunden sind um. Willst du es noch?'}</span></span><button data-w="${esc(x.id)}">Neu prüfen</button><button data-x="${esc(x.id)}">Will ich nicht mehr</button></div>`}).join(''):''}
+function gehalt(){const m=M(),b=num($('gb').value),n=zoff(0).a.getTime()===now().getTime()?zoff(0):lage().left<=4?zoff(1):zoff(0),kl=sum(rechnungen(n).filter(r=>r.once&&!r.paid)),st=m.keep+kl;$('gg').disabled=!(b>0);$('gt').textContent=b>0?(b>st?`${eur(b-st)} aufs Tagesgeld. ${eur(st)} bleiben auf dem Giro${kl?`, davon ${eur(kl)} für Klarna`:''}.`:`Lass alles auf dem Giro. Bis ${eur(st)} fehlen ${eur(st-b)}.`):`Normal bleiben ${eur(m.keep,0)} auf dem Giro${kl?` plus ${eur(kl)} für Klarna`:''}.`;return b>st?{x:b-st,st}:{x:0,st:b}}
+// ---- Bedienung
+const ruhig=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stop=()=>{spiel=false;cancelAnimationFrame(raf);$('play').textContent='Abspielen'};
+const setV=i=>{stop();const c=zoff(off);if(i<0||i>=c.n){off+=i<0?-1:1;const z=zoff(off);V=i<0?z.z:z.a;return neuMonat()}V=add(c.a,i);tag();if(ruhig()){ti=i;return strom()}const st=()=>{ti+=(i-ti)*.16;if(Math.abs(i-ti)<.01)ti=i;strom();if(ti!==i)raf=requestAnimationFrame(st)};st()};
+$('tagr').oninput=e=>setV(+e.target.value);$('tz').onclick=()=>setV(diff(zoff(off).a,V)-1);$('tv').onclick=()=>setV(diff(zoff(off).a,V)+1);$('heute').onclick=()=>{if(off){stop();off=0;V=now();neuMonat()}else setV(diff(zoff(0).a,now()))};
+$('kal').onclick=e=>{const b=e.target.closest('button');if(b)setV(+b.dataset.i)};
+$('play').onclick=()=>{if(spiel)return setV(Math.round(ti));stop();spiel=true;$('play').textContent='Pause';const c=zoff(off);if(ti>=c.n-1)ti=0;let v=performance.now();const st=n=>{if(!spiel)return;ti=Math.min(c.n-1,ti+Math.min(100,n-v)/330);v=n;strom();const d=add(c.a,Math.round(ti));if(+d!==+V){V=d;tag()}if(ti<c.n-1)raf=requestAnimationFrame(st);else stop()};raf=requestAnimationFrame(st)};
+const finde=k=>rechnungen(zoff(0)).find(r=>r.k===k);
+$('bills').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){const r=finde(b.dataset.t),alt=S.ticks[r.k]||null;wr('ticks/'+r.k,{...(alt||{}),amt:r.amt,paid:!r.paid,ts:Date.now()});toast(r.paid?'Wieder offen':r.name+' abgehakt',()=>wr('ticks/'+r.k,alt))}
+ if(b.dataset.r){const r=finde(b.dataset.r);wr('ticks/'+r.k,{...(S.ticks[r.k]||{}),amt:r.amt,back:!r.back,bts:Date.now()})}if(b.dataset.e)auf(finde(b.dataset.e))};
+$('alle').onclick=()=>{const l=lage().R.filter(r=>!r.paid&&r.d<=now());if(!l.length)return toast('Bis heute ist alles abgehakt.');for(const r of l)wr('ticks/'+r.k,{...(S.ticks[r.k]||{}),amt:r.amt,paid:true,ts:Date.now()});toast(l.length+' abgehakt',()=>l.forEach(r=>wr('ticks/'+r.k,{...S.ticks[r.k],paid:false})))};
+let ed=null;function auf(r){ed=r;$('dh').textContent=r?'Abbuchung bearbeiten':'Neue Abbuchung';$('dn').value=r?r.name:'';$('db').value=r?String(r.amt).replace('.',','):'';$('dt').value=r?.day||'';$('do').value=r?.once||'';$('dml').hidden=!r||!!r.once;$('dtl').hidden=!!r?.once;$('dol').hidden=!!r&&!r.once;$('dd').hidden=!r;$('dlg').showModal()}
+$('neu').onclick=()=>auf(null);$('dx').onclick=()=>$('dlg').close();
+$('dd').onclick=()=>{const b=ed.id,alt=S.bills[b];wr('bills/'+b,null);$('dlg').close();toast(alt.name+' gelöscht',()=>wr('bills/'+b,alt))};
+$('df').onsubmit=e=>{e.preventDefault();const a=num($('db').value),n=$('dn').value.trim(),t=parseInt($('dt').value),o=$('do').value;if(!n||!(a>0)||!(o||(t>=1&&t<=31)))return toast('Bitte Name, Betrag und Tag oder Datum angeben.');
+ if(ed&&!ed.once&&$('dm').value==='nur')wr('ticks/'+ed.k,{paid:false,ts:0,...(S.ticks[ed.k]||{}),amt:a});else{const k=ed?ed.id:id(),b={...(S.bills[k]||{}),name:n,amt:a};if(o){b.once=o;delete b.day}else{b.day=t;delete b.once}wr('bills/'+k,b);if(ed&&S.ticks[ed.k])wr('ticks/'+ed.k,{...S.ticks[ed.k],amt:a})}$('dlg').close()};
+document.querySelector('.chips').onclick=e=>{const c=e.target.dataset?.c;if(c)$('lb').value=c};
+$('lf').onsubmit=e=>{e.preventDefault();const a=num($('lb').value);if(!(a>0)){toast('Gib einen Betrag ein.');return $('lb').focus()}const k=id(),cat=$('lk').value,d=$('ld').value||iso(now());wr('log/'+k,{amt:a,cat,note:$('ln').value.trim(),date:d,pay:'giro',ts:Date.now()});$('lb').value=$('ln').value=$('ld').value='';toast(eur(a)+' eingetragen',()=>wr('log/'+k,null))};
+$('log').onclick=e=>{const k=e.target.dataset?.l;if(!k)return;const alt=S.log[k];wr('log/'+k,null);if(alt.pay==='tagesgeld')wr('meta/main',{...M(),savings:M().savings+alt.amt});toast('Eintrag gelöscht',()=>{wr('log/'+k,alt);if(alt.pay==='tagesgeld')wr('meta/main',{...M(),savings:M().savings-alt.amt})})};
+$('sf').oninput=pruef;$('sf').onsubmit=e=>e.preventDefault();
+$('kauf').onclick=()=>{const q=frage(),k=id(),d=iso(now()),n=q.name||'Sonderausgabe';wr('log/'+k,{amt:q.price,cat:'sonder',note:n,date:d,pay:q.pay,ts:Date.now()});if(q.pay==='klarna')wr('bills/k'+k,{name:'Klarna: '+n,amt:q.price,once:iso(add(now(),30))});if(q.pay==='tagesgeld')wr('meta/main',{...M(),savings:M().savings-q.price});for(const i of['sw','sp','su'])$(i).value='';pruef();toast('Eingetragen',()=>{wr('log/'+k,null);if(q.pay==='klarna')wr('bills/k'+k,null);if(q.pay==='tagesgeld')wr('meta/main',{...M(),savings:M().savings+q.price})})};
+$('merk').onclick=()=>{const q=frage(),k=id();wr('wishes/'+k,{...q,ts:Date.now()});toast('Gemerkt. Schau in 48 Stunden wieder rein.',()=>wr('wishes/'+k,null))};
+$('wl').onclick=e=>{const d=e.target.dataset||{};if(d.x){const a=S.wishes[d.x];wr('wishes/'+d.x,null);toast(`Gut, ${eur(a.price)} gespart.`,()=>wr('wishes/'+d.x,a))}if(d.w){const w=S.wishes[d.w];$('sw').value=w.name;$('sp').value=String(w.price).replace('.',',');$('sa').value=w.kind;$('sn').value=w.need;$('sz').value=w.wait;$('se').value=w.same;$('su').value=w.uses||'';$('sq').value=w.pay;wr('wishes/'+d.w,null);$('sonder').scrollIntoView()}};
+$('gb').oninput=gehalt;$('gf').onsubmit=e=>{e.preventDefault();const b=num($('gb').value);if(!(b>0))return;const g=gehalt(),m=M(),s=m.savings+g.x;wr('meta/main',{...m,anchor:{bal:g.st,ts:Date.now()},savings:s,hist:[...m.hist,{d:iso(now()),v:s}]});$('gb').value='';toast(eur(g.x)+' aufs Tagesgeld gebucht',()=>wr('meta/main',m))};
+$('af').onsubmit=e=>{e.preventDefault();const b=num($('ab').value),m=M();if(isNaN(b))return;wr('meta/main',{...m,anchor:{bal:b,ts:Date.now()}});$('ab').value='';toast('Kontostand übernommen',()=>wr('meta/main',m))};
+const EIN=[['weekly','Wochenbudget'],['keep','Bleibt auf dem Giro'],['salary','Normales Gehalt netto'],['payday','Gehaltstag'],['tanken','Tanken im Monat'],['friseur','Friseur im Monat'],['vape','Vape im Monat'],['potRate','Sondertopf im Monat'],['saveRate','Sparziel im Monat'],['savings','Tagesgeld'],['reserve','Notgroschen'],['owed','Wird dir geschuldet'],['contractEnd','Vertrag läuft bis']];
+$('ef').innerHTML=EIN.map(([k,n])=>`<label>${n}<input id="e_${k}" ${k==='contractEnd'?'type="date"':'inputmode="decimal"'} autocomplete="off"></label>`).join('')+'<button class="go">Einstellungen speichern</button>';
+const einFuell=()=>{const m=M();for(const[k]of EIN){const v=k in FL?m.flex[k]:m[k];$('e_'+k).value=k==='contractEnd'?v||'':String(v??'').replace('.',',')}};
+document.querySelector('details').ontoggle=e=>e.target.open&&einFuell();
+$('ef').onsubmit=e=>{e.preventDefault();const alt=M(),m={...alt,flex:{...alt.flex}};for(const[k]of EIN){const r=$('e_'+k).value;if(k==='contractEnd'){m[k]=r;continue}const v=num(r);if(isNaN(v)||v<0)return toast('Bitte überall eine Zahl eintragen.');if(k in FL)m.flex[k]=v;else m[k]=k==='payday'?Math.max(1,Math.min(31,Math.round(v))):v}wr('meta/main',m);toast('Gespeichert',()=>{wr('meta/main',alt);einFuell()})};
+const ro=new ResizeObserver(()=>{flow();if(S.meta)spar()});ro.observe($('flow'));ro.observe($('sc'));
+let tagAlt=iso(now());setInterval(()=>{if(iso(now())!==tagAlt){tagAlt=iso(now());stop();V=null;off=0;render()}},6e4);
+// ---- Lokaler Speicher
+function sichern(){try{localStorage.dinero=JSON.stringify(S);$('msg').textContent=''}catch{$('msg').textContent='Das Speichern hat nicht geklappt. Sichere jetzt ein Backup und prüf den Speicherplatz deines Handys.'}}
+const TEILE=['bills','ticks','log','wishes'],obj=o=>o&&typeof o==='object'&&!Array.isArray(o),tagOk=x=>/^\d{4}-\d\d-\d\d$/.test(x);
+function lies(t){const d=JSON.parse(t),n={meta:null};if(d.app!=='dinero'||!obj(d.daten?.meta)||!obj(d.daten.meta.anchor)||!obj(d.daten.meta.flex))throw 0;n.meta=d.daten.meta;if(!Array.isArray(n.meta.plans)||!Array.isArray(n.meta.hist)||!tagOk(n.meta.weekStart))throw 0;
+ for(const k of TEILE){n[k]=d.daten[k]??{};if(!obj(n[k]))throw 0}
+ for(const b of Object.values(n.bills))if(typeof b.amt!=='number'||!(b.once?tagOk(b.once):b.day>=1&&b.day<=31))throw 0;for(const l of Object.values(n.log))if(typeof l.amt!=='number'||!tagOk(l.date)||!NAME[l.cat])throw 0;return n}
+function zeig(){document.body.classList.toggle('leer',!S.meta);$('start').hidden=!!S.meta;if(!S.meta){$('lage').textContent='Willkommen bei Dinero';$('inst').hidden=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches;return}render();stand()}
+function stand(){const b=+(localStorage.dineroBackup||0);$('bi').textContent='Deine Daten liegen nur auf diesem Gerät. '+(b?`Letztes Backup: ${lang(new Date(b))}.`:'Du hast noch kein Backup gesichert.')}
+let neu=null;const uebernehmen=()=>{S=neu;neu=null;V=null;off=0;sichern();zeig();toast('Daten geladen')};
+$('s1').onclick=$('bl').onclick=()=>$('bf').click();
+$('bf').onchange=async()=>{const f=$('bf').files[0];$('bf').value='';if(!f)return;try{neu=lies(await f.text())}catch{return toast('Das ist keine gültige Dinero-Datei.')}if(!S.meta)return uebernehmen();$('ft').textContent=`Die Datei hat ${Object.keys(neu.log).length} Einträge, dein jetziger Stand ${Object.keys(S.log).length}. Der jetzige Stand wird ersetzt.`;$('fd').showModal()};
+$('fj').onclick=()=>{$('fd').close();uebernehmen()};$('fn').onclick=()=>$('fd').close();
+$('s2').onclick=()=>{S.meta={...M(),flex:{tanken:0,friseur:0,vape:0},potStart:iso(now()),anchor:{bal:0,ts:Date.now()}};sichern();zeig();document.querySelector('details').open=true;$('spar').scrollIntoView()};
+$('bs').onclick=async()=>{const n=`dinero-backup-${iso(now())}.json`,t=JSON.stringify({app:'dinero',version:1,datum:iso(now()),daten:S},null,1),f=new File([t],n,{type:'application/json'});let ok=false;
+ if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});ok=true}catch(e){if(e.name==='AbortError')return}}
+ if(!ok){const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+ try{localStorage.dineroBackup=Date.now()}catch{}stand();toast('Backup gesichert')};
+// ---- Schnell eintragen
+let qk='raus';const QK=[['raus','Rausgehen'],['einkauf','Supermarkt'],['tanken','Tanken'],['scooter','Scooter'],['freunde','An Freunde'],['vape','Vape'],['sonst','Aus dem Puffer'],['ein','Geld bekommen']];
+const qz=()=>{$('qk').innerHTML=QK.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===qk}">${n}</button>`).join('');const a=num($('qb').value)||0,w=jetztWoche(zoff(0));$('qi').textContent=ALL.includes(qk)?`Danach bleiben dir diese Woche ${eur(w.rest-a)}.`:''};
+$('plus').onclick=()=>{qk='raus';$('qb').value=$('qn').value='';qz();$('qd').showModal();$('qb').focus()};$('qx').onclick=()=>$('qd').close();$('qb').oninput=qz;
+$('qk').onclick=e=>{const k=e.target.dataset?.k;if(k){qk=k;qz()}};
+$('qf').onsubmit=e=>{e.preventDefault();const a=num($('qb').value);if(!(a>0)){$('qi').textContent='Gib zuerst einen Betrag ein.';return $('qb').focus()}const k=id();wr('log/'+k,{amt:a,cat:qk,note:$('qn').value.trim(),date:iso(now()),pay:'giro',ts:Date.now()});$('qd').close();toast(eur(a)+' eingetragen',()=>wr('log/'+k,null))};
+// ---- Start
+try{const l=JSON.parse(localStorage.dinero||'null');if(l)S=l}catch{}
+$('msg').textContent='';zeig();navigator.storage?.persist?.().catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.meta)render()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
